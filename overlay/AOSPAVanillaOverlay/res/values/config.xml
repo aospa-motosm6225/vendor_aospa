@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <integer name="config_longPressOnPowerBehavior">1</integer>
+    <integer name="config_veryLongPressOnPowerBehavior">1</integer>
+    <bool name="config_longPressOnPowerForAssistantSettingAvailable">false</bool>
+</resources>
