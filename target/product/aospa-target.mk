@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+TARGET_DISABLES_GMS ?= $(TARGET_BUILD_VANILLA)
+
 # Enable support for APEX updates
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
@@ -42,9 +44,15 @@ PRODUCT_PACKAGES += \
 # Boot Animation
 $(call inherit-product, vendor/aospa/bootanimation/bootanimation.mk)
 
-# Camera
-PRODUCT_PACKAGES += \
-    GoogleCameraGo
+ifeq ($(TARGET_DISABLES_GMS),true)
+$(call inherit-product, frameworks/base/data/sounds/AllAudio.mk)
+PRODUCT_PACKAGES += Gallery LatinIME
+ifneq ($(TARGET_NO_TELEPHONY),true)
+PRODUCT_PACKAGES += Dialer
+endif
+else
+PRODUCT_PACKAGES += GoogleCameraGo GoogleGalleryGo
+endif
 
 # curl
 PRODUCT_PACKAGES += \
@@ -64,7 +72,9 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 
 # Dexpreopt
 # Don't dexpreopt prebuilts. (For GMS).
+ifneq ($(TARGET_DISABLES_GMS), true)
 DONT_DEXPREOPT_PREBUILTS := true
+endif
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     Launcher3QuickStep \
@@ -108,10 +118,12 @@ PRODUCT_PACKAGES += \
     vendor.aospa.power-service
 
 # Google - GMS, Pixel, and Mainline Modules
+ifneq ($(TARGET_DISABLES_GMS), true)
 $(call inherit-product, vendor/google/gms/config.mk)
 $(call inherit-product, vendor/google/pixel/config.mk)
 ifneq ($(TARGET_EXCLUDE_GMODULES), true)
 $(call inherit-product-if-exists, vendor/google/modules/build/mainline_modules.mk)
+endif
 endif
 
 # HIDL
@@ -188,9 +200,13 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.face.sense_service=$(TARGET_SUPPORTS_64_BIT_APPS)
 
 # Permissions
+ifneq ($(TARGET_DISABLES_GMS),true)
 PRODUCT_COPY_FILES += \
     vendor/aospa/target/config/permissions/default_permissions_com.google.android.deskclock.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default_permissions_com.google.android.deskclock.xml \
-    vendor/aospa/target/config/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml \
+    vendor/aospa/target/config/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
+endif
+
+PRODUCT_COPY_FILES += \
     vendor/aospa/target/config/permissions/org.lineageos.health.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.health.xml \
     vendor/aospa/target/config/permissions/privapp-permissions-settings.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-settings.xml
 
@@ -299,7 +315,4 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_VENDOR_MOVE_ENABLED := true
 
-# Prebuilts
-PRODUCT_PACKAGES += \
-    Accord \
-    GoogleGalleryGo
+PRODUCT_PACKAGES += Accord
