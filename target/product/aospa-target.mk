@@ -51,7 +51,10 @@ ifneq ($(TARGET_NO_TELEPHONY),true)
 PRODUCT_PACKAGES += Dialer
 endif
 else
-PRODUCT_PACKAGES += GoogleCameraGo GoogleGalleryGo
+PRODUCT_PACKAGES += GoogleGalleryGo
+ifneq ($(TARGET_USES_MOTCAMERA4),true)
+PRODUCT_PACKAGES += GoogleCameraGo
+endif
 endif
 
 # curl

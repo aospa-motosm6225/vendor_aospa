@@ -5,6 +5,7 @@
 -->
 <manifest>
   <include name="../platforms/bengal.xml" />
+  <include name="../platforms/motcamera4-bengal.xml" />
 
   <project path="device/motorola/rhode" name="aospa-motosm6225/device_motorola_rhode" remote="github" revision="vauxite" />
   <project path="device/motorola/sm6225-common" name="aospa-motosm6225/device_motorola_sm6225-common" remote="github" revision="vauxite" />

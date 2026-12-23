@@ -1,0 +1,8 @@
+<manifest>
+  <project path="vendor/motorola/MotCamera-common" name="Deivid21/proprietary_vendor_motorola_MotCamera-common" remote="gitlab" revision="android-15" clone-depth="1" />
+  <project path="vendor/motorola/MotCamera3AI-bengal" name="Deivid21/proprietary_vendor_motorola_MotCamera3AI-bengal" remote="gitlab" revision="android-15" clone-depth="1" />
+  <project path="vendor/motorola/MotCamera4-bengal" name="Deivid21/proprietary_vendor_motorola_MotCamera4-bengal" remote="gitlab" revision="android-15" clone-depth="1" />
+  <project path="vendor/motorola/MotCameraAI-common" name="Deivid21/proprietary_vendor_motorola_MotCameraAI-common" remote="gitlab" revision="android-15" clone-depth="1" />
+  <project path="vendor/motorola/MotoSignatureApp" name="Deivid21/proprietary_vendor_motorola_MotoSignatureApp" remote="gitlab" revision="android-15" clone-depth="1" />
+  <project path="vendor/motorola/MotorolaSettingsProvider" name="Deivid21/proprietary_vendor_motorola_MotorolaSettingsProvider" remote="gitlab" revision="android-15" clone-depth="1" />
+</manifest>
